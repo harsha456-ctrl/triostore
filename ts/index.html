@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TRIOSTORE — Style That Speaks</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/2.47.0/tabler-icons.min.css">
+</head>
+<body>
+
+  <!-- GLOBAL NAVIGATION -->
+  <nav class="ts-nav">
+    <div onclick="showView('home')" style="cursor: pointer;" class="ts-logo-container">
+      <div class="ts-logo-icon">
+        <img src="logo.png" alt="TRIOSTORE Logo" class="ts-logo-img">
+      </div>
+      <div class="ts-logo-text">
+        <span class="ts-logo-main">TRIOSTORE</span>
+        <span class="ts-logo-sub">STYLE THAT SPEAKS</span>
+      </div>
+    </div>
+
+    <ul class="ts-nav-links">
+      <li><a href="#" id="ts-nav-men" data-filter="men" onclick="filterProducts('men'); return false;">MEN</a></li>
+      <li><a href="#" data-filter="new-arrivals" onclick="filterProducts('new-arrivals'); return false;">NEW ARRIVALS</a></li>
+      <li><a href="#" data-filter="collections" onclick="filterProducts('collections'); return false;">COLLECTIONS</a></li>
+      <li><a href="#" data-filter="tees" onclick="filterProducts('tees'); return false;">T-SHIRTS</a></li>
+      <li><a href="#" data-filter="offers" style="color: var(--gold);" onclick="filterProducts('offers'); return false;">OFFERS</a></li>
+    </ul>
+
+    <div class="ts-nav-right">
+      <div class="ts-search-container">
+        <i class="ti ti-search ts-search-icon" aria-hidden="true"></i>
+        <input type="text" class="ts-search-input" id="ts-nav-search" placeholder="Search" oninput="searchProducts(this.value)">
+        <button type="button" class="ts-search-action" onclick="shopSearch()" aria-label="Shop search results">
+          <span>SHOP</span>
+          <i class="ti ti-shopping-cart" aria-hidden="true"></i>
+        </button>
+      </div>
+      <button class="ts-nav-btn" aria-label="Account">
+        <i class="ti ti-user" aria-hidden="true"></i>
+      </button>
+      <button class="ts-nav-btn" onclick="openCart()" aria-label="Cart">
+        <i class="ti ti-shopping-bag" aria-hidden="true"></i>
+        <span class="ts-cart-badge" id="ts-cart-badge">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ================= HOMEPAGE VIEW ================= -->
+  <div id="ts-home-view">
+    <!-- HERO SECTION -->
+    <section class="ts-hero">
+      <div class="ts-hero-bg-container">
+        <img src="assets/hero_bg.png" alt="Hero Background" class="ts-hero-bg">
+        <div class="ts-hero-bg-gradient"></div>
+      </div>
+      <div class="ts-hero-content">
+        <div class="ts-hero-eyebrow">MEN'S WEAR</div>
+        <h1 class="ts-hero-title">
+          <span class="white">STYLE THAT</span>
+          <span class="gold">SPEAKS</span>
+        </h1>
+        <p class="ts-hero-sub">
+          SHIRTS. JEANS. BAGGY. T-SHIRTS.<br>
+          ALL YOU NEED. ALL IN <span class="highlight">TRIOSTORE</span>.
+        </p>
+        <button onclick="filterProducts('all')" class="ts-btn-outline-gold">
+          SHOP NOW <i class="ti ti-arrow-right" aria-hidden="true"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- SHOP BY CATEGORY -->
+    <section class="ts-section">
+      <div class="ts-section-header">
+        <div class="ts-header-line"></div>
+        <h2 class="ts-section-title">SHOP BY CATEGORY</h2>
+        <div class="ts-header-line"></div>
+      </div>
+      <div class="ts-categories-grid">
+        <div class="ts-category-card" onclick="filterProducts('shirts')">
+          <img src="assets/premium_shirt.png" alt="Premium Shirts" class="ts-category-img">
+          <div class="ts-category-overlay">
+            <span class="ts-category-name">PREMIUM SHIRTS</span>
+            <button class="ts-btn-mini-gold">SHOP NOW</button>
+          </div>
+        </div>
+        <div class="ts-category-card" onclick="filterProducts('jeans')">
+          <img src="assets/baggy_jeans.png" alt="Baggy Jeans" class="ts-category-img">
+          <div class="ts-category-overlay">
+            <span class="ts-category-name">BAGGY JEANS</span>
+            <button class="ts-btn-mini-gold">SHOP NOW</button>
+          </div>
+        </div>
+        <div class="ts-category-card" onclick="filterProducts('tees')">
+          <img src="assets/oversized_tees.png" alt="Oversized T-Shirts" class="ts-category-img">
+          <div class="ts-category-overlay">
+            <span class="ts-category-name">OVERSIZED T-SHIRTS</span>
+            <button class="ts-btn-mini-gold">SHOP NOW</button>
+          </div>
+        </div>
+        <div class="ts-category-card" onclick="filterProducts('formal')">
+          <img src="assets/formal_wear.png" alt="Formal Wear" class="ts-category-img">
+          <div class="ts-category-overlay">
+            <span class="ts-category-name">FORMAL WEAR</span>
+            <button class="ts-btn-mini-gold">SHOP NOW</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPECIAL OFFERS -->
+    <section class="ts-section" style="padding-top: 0;">
+      <div class="ts-section-header">
+        <div class="ts-header-line"></div>
+        <h2 class="ts-section-title">TRIOSTORE SPECIAL OFFERS</h2>
+        <div class="ts-header-line"></div>
+      </div>
+      <div class="ts-offers-grid">
+        <div class="ts-offer-card" onclick="filterProducts('all')">
+          <div class="ts-offer-icon-wrapper"><i class="ti ti-gift" aria-hidden="true"></i></div>
+          <div class="ts-offer-content">
+            <span class="ts-offer-label">SHOP ABOVE</span>
+            <span class="ts-offer-value">₹1500</span>
+            <span class="ts-offer-desc">FREE SUNGLASSES</span>
+          </div>
+        </div>
+        <div class="ts-offer-card" onclick="filterProducts('all')">
+          <div class="ts-offer-icon-wrapper"><i class="ti ti-gift" aria-hidden="true"></i></div>
+          <div class="ts-offer-content">
+            <span class="ts-offer-label">SHOP ABOVE</span>
+            <span class="ts-offer-value">₹2000</span>
+            <span class="ts-offer-desc">FREE CAP</span>
+          </div>
+        </div>
+        <div class="ts-offer-card" onclick="filterProducts('all')">
+          <div class="ts-offer-icon-wrapper"><i class="ti ti-gift" aria-hidden="true"></i></div>
+          <div class="ts-offer-content">
+            <span class="ts-offer-label">SHOP ABOVE</span>
+            <span class="ts-offer-value">₹3000</span>
+            <span class="ts-offer-desc">FREE T-SHIRT / SHIRT</span>
+          </div>
+        </div>
+        <div class="ts-offer-card" onclick="filterProducts('shirts')">
+          <div class="ts-offer-icon-wrapper"><i class="ti ti-shirt" aria-hidden="true"></i></div>
+          <div class="ts-offer-content">
+            <span class="ts-offer-label">PARTICULAR SHIRT ?</span>
+            <span class="ts-offer-value">PAY ₹199 EXTRA</span>
+            <span class="ts-offer-desc">SPECIAL DEAL</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW ARRIVALS -->
+    <section class="ts-section" style="padding-top: 0;">
+      <div class="ts-section-header">
+        <div class="ts-header-line"></div>
+        <h2 class="ts-section-title">NEW ARRIVALS</h2>
+        <div class="ts-header-line"></div>
+      </div>
+      <div class="ts-categories-grid">
+        <div class="ts-category-card" onclick="filterProducts('shirts')">
+          <img src="assets/premium_shirt.png" alt="New Shirt Collection" class="ts-category-img">
+          <div class="ts-category-overlay">
+            <span class="ts-category-name">NEW SHIRT COLLECTION</span>
+            <button class="ts-btn-mini-gold">SHOP NOW</button>
+          </div>
+        </div>
+        <div class="ts-category-card" onclick="filterProducts('jeans')">
+          <img src="assets/baggy_jeans.png" alt="New Baggy Collection" class="ts-category-img">
+          <div class="ts-category-overlay">
+            <span class="ts-category-name">NEW BAGGY COLLECTION</span>
+            <button class="ts-btn-mini-gold">SHOP NOW</button>
+          </div>
+        </div>
+        <div class="ts-category-card" onclick="filterProducts('formal')">
+          <img src="assets/linen_knits.png" alt="New Linen Knits" class="ts-category-img">
+          <div class="ts-category-overlay">
+            <span class="ts-category-name">NEW LINEN KNITS</span>
+            <button class="ts-btn-mini-gold">SHOP NOW</button>
+          </div>
+        </div>
+        <div class="ts-category-card" onclick="filterProducts('tees')">
+          <img src="assets/oversized_tees.png" alt="New Oversized Collection" class="ts-category-img">
+          <div class="ts-category-overlay">
+            <span class="ts-category-name">NEW OVERSIZED COLLECTION</span>
+            <button class="ts-btn-mini-gold">SHOP NOW</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMBO DEALS -->
+    <section class="ts-section" style="padding-top: 0;">
+      <div class="ts-section-header">
+        <div class="ts-header-line"></div>
+        <h2 class="ts-section-title">COMBO DEALS</h2>
+        <div class="ts-header-line"></div>
+      </div>
+      <div class="ts-combos-grid">
+        <div class="ts-combo-card" onclick="filterProducts('all')">
+          <div class="ts-combo-img-wrapper">
+            <img src="assets/premium_shirt.png" alt="Shirt + Pant Combo" class="ts-combo-img" style="object-position: center 20%;">
+            <div class="ts-combo-badge">30% OFF</div>
+          </div>
+          <span class="ts-combo-title">SHIRT + PANT COMBO</span>
+          <span class="ts-combo-desc">Classic Street Look</span>
+          <div class="ts-combo-price-row">
+            <span class="ts-combo-price-new">₹999 ONLY</span>
+            <span class="ts-combo-price-old">₹2,899</span>
+          </div>
+          <button class="ts-btn-outline-gold" style="text-align: center; justify-content: center; padding: 10px; width: 100%;">SHOP NOW</button>
+        </div>
+        <div class="ts-combo-card" onclick="filterProducts('all')">
+          <div class="ts-combo-img-wrapper">
+            <img src="assets/baggy_jeans.png" alt="T-Shirt + Jeans Combo" class="ts-combo-img" style="object-position: center 20%;">
+            <div class="ts-combo-badge">40% OFF</div>
+          </div>
+          <span class="ts-combo-title">T-SHIRT + JEANS COMBO</span>
+          <span class="ts-combo-desc">Complete Wardrobe Set</span>
+          <div class="ts-combo-price-row">
+            <span class="ts-combo-price-new">₹1,499 ONLY</span>
+            <span class="ts-combo-price-old">₹4,999</span>
+          </div>
+          <button class="ts-btn-outline-gold" style="text-align: center; justify-content: center; padding: 10px; width: 100%;">SHOP NOW</button>
+        </div>
+        <div class="ts-combo-card" onclick="filterProducts('all')">
+          <div class="ts-combo-img-wrapper">
+            <img src="assets/linen_knits.png" alt="Knitwear Combo" class="ts-combo-img" style="object-position: center 20%;">
+            <div class="ts-combo-badge">25% OFF</div>
+          </div>
+          <span class="ts-combo-title">KNITWEAR COMBO</span>
+          <span class="ts-combo-desc">Casual Cool Vibe</span>
+          <div class="ts-combo-price-row">
+            <span class="ts-combo-price-new">₹1,999 ONLY</span>
+            <span class="ts-combo-price-old">₹2,299</span>
+          </div>
+          <button class="ts-btn-outline-gold" style="text-align: center; justify-content: center; padding: 10px; width: 100%;">SHOP NOW</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPIN & WIN -->
+    <section class="ts-section ts-spin-section" style="padding-top: 0;">
+      <div class="ts-section-header">
+        <div class="ts-header-line"></div>
+        <h2 class="ts-section-title">TRIOSTORE SPIN & WIN</h2>
+        <div class="ts-header-line"></div>
+      </div>
+      <div class="ts-spin-content">
+        <p class="ts-spin-subtitle">Orders Above ₹1200 Only</p>
+        <div class="wheel-container">
+          <div class="pointer"></div>
+          <canvas id="wheel" width="400" height="400"></canvas>
+        </div>
+        <button id="spin-button" class="ts-btn-outline-gold ts-spin-button">SPIN NOW</button>
+        <div id="result" class="result"></div>
+      </div>
+    </section>
+
+    <!-- WHY SHOP WITH TRIOSTORE? -->
+    <section class="ts-section" style="padding-top: 0;">
+      <div class="ts-section-header">
+        <div class="ts-header-line"></div>
+        <h2 class="ts-section-title">WHY SHOP WITH TRIOSTORE?</h2>
+        <div class="ts-header-line"></div>
+      </div>
+      <div class="ts-why-grid">
+        <div class="ts-why-card">
+          <div class="ts-why-icon"><i class="ti ti-diamond" aria-hidden="true"></i></div>
+          <span class="ts-why-title">PREMIUM QUALITY</span>
+          <p class="ts-why-desc">Finest Fabrics</p>
+        </div>
+        <div class="ts-why-card">
+          <div class="ts-why-icon"><i class="ti ti-tag" aria-hidden="true"></i></div>
+          <span class="ts-why-title">BEST PRICES</span>
+          <p class="ts-why-desc">Value For Money</p>
+        </div>
+        <div class="ts-why-card">
+          <div class="ts-why-icon"><i class="ti ti-truck" aria-hidden="true"></i></div>
+          <span class="ts-why-title">FAST DELIVERY</span>
+          <p class="ts-why-desc">Quick & Safe</p>
+        </div>
+        <div class="ts-why-card">
+          <div class="ts-why-icon"><i class="ti ti-refresh" aria-hidden="true"></i></div>
+          <span class="ts-why-title">EASY RETURNS</span>
+          <p class="ts-why-desc">Hassle Free</p>
+        </div>
+        <div class="ts-why-card">
+          <div class="ts-why-icon"><i class="ti ti-shield-check" aria-hidden="true"></i></div>
+          <span class="ts-why-title">SECURE PAYMENTS</span>
+          <p class="ts-why-desc">100% Safe</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CUSTOMER REVIEWS -->
+    <section class="ts-section" style="padding-top: 0;">
+      <div class="ts-section-header">
+        <div class="ts-header-line"></div>
+        <h2 class="ts-section-title">WHAT OUR CUSTOMERS SAY</h2>
+        <div class="ts-header-line"></div>
+      </div>
+      <div class="ts-reviews-container">
+        <div class="ts-reviews-grid">
+          <div class="ts-review-card">
+            <div class="ts-review-stars">★★★★★</div>
+            <p class="ts-review-text">"Best quality in this price range. Triostore never disappoints!"</p>
+            <span class="ts-review-author">Sunil</span>
+            <span class="ts-review-loc">Mumbai</span>
+          </div>
+          <div class="ts-review-card">
+            <div class="ts-review-stars">★★★★★</div>
+            <p class="ts-review-text">"Perfect fitting and awesome collection. Highly recommended."</p>
+            <span class="ts-review-author">Aman</span>
+            <span class="ts-review-loc">Delhi</span>
+          </div>
+          <div class="ts-review-card">
+            <div class="ts-review-stars">★★★★★</div>
+            <p class="ts-review-text">"Stylish, comfortable and worth every penny."</p>
+            <span class="ts-review-author">Vikram</span>
+            <span class="ts-review-loc">Pune</span>
+          </div>
+        </div>
+        <div class="ts-carousel-dots">
+          <span class="ts-dot active"></span>
+          <span class="ts-dot"></span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================= PRODUCTS GALLERY VIEW ================= -->
+  <div id="ts-products-view" class="ts-products-page-layout" style="display: none;">
+    <!-- Sidebar Filters -->
+    <aside class="ts-sidebar">
+      <h2 class="ts-sidebar-title">Categories</h2>
+      <ul class="ts-filter-list">
+        <li class="active" onclick="filterProducts('all')">All Products</li>
+        <li onclick="filterProducts('shirts')">Premium Shirts</li>
+        <li onclick="filterProducts('jeans')">Baggy Jeans</li>
+        <li onclick="filterProducts('tees')">Oversized T-Shirts</li>
+        <li onclick="filterProducts('formal')">Formal Wear</li>
+      </ul>
+      <h2 class="ts-sidebar-title" style="margin-top: 40px;">Filters</h2>
+      <div class="ts-search-container" style="margin-bottom: 20px;">
+        <i class="ti ti-search ts-search-icon" aria-hidden="true"></i>
+        <input type="text" class="ts-search-input" id="ts-prod-search" placeholder="Filter search" oninput="searchProducts(this.value)">
+        <button type="button" class="ts-search-action ts-sidebar-search-action" onclick="shopSearch()" aria-label="Filter and shop">
+          <span>SHOP</span>
+          <i class="ti ti-shopping-cart" aria-hidden="true"></i>
+        </button>
+      </div>
+      <p style="font-size: 11px; color: var(--text-grey); line-height: 1.6;">
+        Filter by typing keywords above or using the category options list.
+      </p>
+    </aside>
+
+    <!-- Product Grid Content -->
+    <main class="ts-products-content">
+      <div class="ts-section-header" style="justify-content: flex-start; margin-bottom: 30px;">
+        <h1 class="ts-section-title" style="font-size: 22px;">ALL PRODUCTS</h1>
+        <div class="ts-header-line" style="flex-grow: 1;"></div>
+      </div>
+
+      <!-- No Results Message -->
+      <div id="ts-no-results" style="display: none; text-align: center; padding: 40px 20px;">
+        <i class="ti ti-search-off" style="font-size: 48px; color: var(--gold); margin-bottom: 16px; display: block;"></i>
+        <h3 style="font-size: 14px; letter-spacing: 2px; color: var(--text-white); margin-bottom: 8px;">NO PRODUCTS FOUND</h3>
+        <p style="font-size: 11px; color: var(--text-grey);">No products match your criteria. Try another keyword or filter.</p>
+      </div>
+
+      <div class="ts-products-grid" id="ts-products-grid">
+        <!-- Products render dynamically via app.js -->
+      </div>
+    </main>
+  </div>
+
+  <!-- GLOBAL FOOTER -->
+  <footer class="ts-footer">
+    <div class="ts-footer-content">
+      <div>
+        <div class="ts-logo-container" onclick="showView('home')" style="cursor: pointer;">
+          <div class="ts-logo-icon">
+            <img src="assets/logo.png" alt="TRIOSTORE Logo" class="ts-logo-img">
+          </div>
+          <div class="ts-logo-text">
+            <span class="ts-logo-main">TRIOSTORE</span>
+            <span class="ts-logo-sub">STYLE THAT SPEAKS</span>
+          </div>
+        </div>
+        <p class="ts-footer-desc">
+          Trendy Styles, Premium Quality.<br>
+          All You Need, All in Triostore.
+        </p>
+        <div class="ts-footer-social">
+          <a href="https://instagram.com/__triostore" target="_blank" rel="noopener noreferrer" class="ts-footer-soc-link" aria-label="Instagram">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="5" ry="5"></rect>
+              <path d="M16 11.37a4 4 0 1 1-7.96 1.44 4 4 0 0 1 7.96-1.44Z"></path>
+              <path d="M17.5 6.5h.01"></path>
+            </svg>
+          </a>
+          <a href="https://www.facebook.com/__triostore" target="_blank" rel="noopener noreferrer" class="ts-footer-soc-link" aria-label="Facebook">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+              <path d="M13.5 22V13.5h3.25l.5-3.5H13.5V7.5c0-1.05.3-1.75 1.85-1.75h1.98V2.15A27.27 27.27 0 0 0 13.5 2c-3.65 0-6.15 2.22-6.15 6.3V10H4v3.5h3.35V22h3.15Z"/>
+            </svg>
+          </a>
+          <a href="https://wa.me/918309907643?text=Hello%20Triostore%2C%20I%20need%20assistance." target="_blank" rel="noopener noreferrer" class="ts-footer-soc-link" aria-label="WhatsApp">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+              <path d="M12 2.02C6.48 2.02 2 6.5 2 12.02c0 1.68.44 3.25 1.21 4.61L2 22l5.54-1.45c1.34.74 2.89 1.17 4.46 1.17 5.52 0 10-4.48 10-10 0-5.52-4.48-10-10-10Zm5.28 13.58c-.24.67-1.4 1.27-1.92 1.35-.5.08-1.12.12-2.16-.36l-.31-.14c-1.02-.45-1.92-1.28-2.76-2.26-.65-.79-1.1-1.73-1.2-2.63-.1-.82.09-1.35.42-1.61.2-.18.44-.22.63-.22.19 0 .38.01.55.01.17 0 .39-.03.6.21.22.24.73.83.8.9.07.08.1.18.07.29-.03.1-.12.36-.18.54-.07.18-.14.28-.03.43.11.15.5.83.54.9.05.08.09.18.01.29-.08.12-.12.2-.23.31-.11.12-.24.26-.1.51.14.24.64 1.06 1.37 1.72.92.84 1.72 1.1 1.98 1.22.42.2.67.16.92.1.28-.07.87-.34 1.01-.67.14-.33.14-.61.1-.67-.04-.06-.16-.1-.33-.19Z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <h3 class="ts-footer-title">QUICK LINKS</h3>
+        <ul class="ts-footer-links">
+          <li><a href="#" onclick="showView('home'); return false;">Home</a></li>
+          <li><a href="#" onclick="filterProducts('new-arrivals'); return false;">New Arrivals</a></li>
+          <li><a href="#" onclick="filterProducts('collections'); return false;">Collections</a></li>
+          <li><a href="#" onclick="filterProducts('tees'); return false;">T-Shirts</a></li>
+          <li><a href="#" onclick="filterProducts('offers'); return false;">Offers</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="ts-footer-title">CUSTOMER CARE</h3>
+        <ul class="ts-footer-links">
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">Shipping & Delivery</a></li>
+          <li><a href="#">Returns & Exchanges</a></li>
+          <li><a href="#">FAQs</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="ts-footer-title">NEWSLETTER</h3>
+        <p class="ts-newsletter-desc">Subscribe to get latest updates and exclusive offers.</p>
+        <form class="ts-newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed!');">
+          <input type="email" class="ts-newsletter-input" placeholder="Enter your email" required>
+          <button type="submit" class="ts-btn-gold-flat">SUBSCRIBE</button>
+        </form>
+        <div style="margin-top: 24px;">
+          <a href="tel:+918309907643" class="ts-footer-contact-row" style="text-decoration: none; color: inherit;">
+            <i class="ti ti-phone" aria-hidden="true"></i>
+            <span>+91 83099 07643</span>
+          </a>
+          <a href="tel:+919441800728" class="ts-footer-contact-row" style="text-decoration: none; color: inherit;">
+            <i class="ti ti-phone" aria-hidden="true"></i>
+            <span>+91 94418 00728</span>
+          </a>
+          <a href="https://instagram.com/__triostore" target="_blank" rel="noopener noreferrer" class="ts-footer-contact-row" style="text-decoration: none; color: inherit;">
+            <i class="ti ti-brand-instagram" aria-hidden="true"></i>
+            <span>@__triostore</span>
+          </a>
+          <div class="ts-footer-contact-row">
+            <i class="ti ti-mail" aria-hidden="true"></i>
+            <span>support@triostore.com</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom -->
+    <div class="ts-footer-bottom">
+      <span class="ts-footer-copy">© 2025 TRIOSTORE. ALL RIGHTS RESERVED.</span>
+      <div class="ts-footer-payment">
+        <span class="ts-pay-badge">UPI</span>
+        <span class="ts-pay-badge">VISA</span>
+        <span class="ts-pay-badge">MC</span>
+        <span class="ts-pay-badge">COD</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CART MODAL -->
+  <div class="ts-modal-overlay" id="ts-cart-modal">
+    <div class="ts-modal">
+      <button class="ts-modal-close" onclick="closeCart()" aria-label="Close modal">✕</button>
+      <h2 class="ts-modal-title">Your Cart</h2>
+      <p class="ts-modal-sub">REVIEW YOUR ITEMS</p>
+      
+      <div id="ts-cart-items"></div>
+      <p id="ts-cart-empty" style="display: none; text-align: center; color: var(--text-grey); font-size: 12px; margin: 20px 0;">Your cart is empty.</p>
+      
+      <div class="ts-order-summary" id="ts-cart-summary" style="display: none; margin-top: 20px;">
+        <div class="ts-order-row total">
+          <span>Total</span>
+          <span id="ts-cart-total">₹0</span>
+        </div>
+      </div>
+      
+      <button class="ts-btn-gold-flat" style="margin-top: 20px;" onclick="openCheckout()">PROCEED TO CHECKOUT</button>
+    </div>
+  </div>
+
+  <!-- CHECKOUT MODAL -->
+  <div class="ts-modal-overlay" id="ts-checkout-modal">
+    <div class="ts-modal">
+      <button class="ts-modal-close" onclick="closeCheckout()" aria-label="Close modal">✕</button>
+      
+      <!-- Checkout Form -->
+      <div id="ts-checkout-form-wrap">
+        <h2 class="ts-modal-title">Checkout</h2>
+        <p class="ts-modal-sub">SHIPPING & PAYMENT DETAILS</p>
+        
+        <div class="ts-order-summary" id="ts-checkout-summary"></div>
+        <div class="ts-modal-error" id="ts-checkout-error"></div>
+
+        <h3 class="ts-modal-section-title">Shipping Address</h3>
+        <div class="ts-field-row">
+          <div class="ts-field">
+            <label for="ts-addr-name">Full Name *</label>
+            <input type="text" id="ts-addr-name" placeholder="John Doe">
+          </div>
+          <div class="ts-field">
+            <label for="ts-addr-email">Email *</label>
+            <input type="email" id="ts-addr-email" placeholder="john@example.com">
+          </div>
+        </div>
+        <div class="ts-field-row">
+          <div class="ts-field">
+            <label for="ts-addr-phone">Phone *</label>
+            <input type="tel" id="ts-addr-phone" placeholder="+91 98765 43210">
+          </div>
+        </div>
+        <div class="ts-field-row">
+          <div class="ts-field">
+            <label for="ts-addr-line">Address Line *</label>
+            <input type="text" id="ts-addr-line" placeholder="House no, street, area">
+          </div>
+        </div>
+        <div class="ts-field-row">
+          <div class="ts-field">
+            <label for="ts-addr-city">City *</label>
+            <input type="text" id="ts-addr-city" placeholder="Mumbai">
+          </div>
+          <div class="ts-field">
+            <label for="ts-addr-state">State *</label>
+            <input type="text" id="ts-addr-state" placeholder="Maharashtra">
+          </div>
+          <div class="ts-field">
+            <label for="ts-addr-pincode">Pincode *</label>
+            <input type="text" id="ts-addr-pincode" placeholder="400001">
+          </div>
+        </div>
+
+        <h3 class="ts-modal-section-title">Payment Method</h3>
+        <div class="ts-pay-options">
+          <div class="ts-pay-opt active" id="ts-pay-upi" onclick="selectPayment('upi')">UPI</div>
+          <div class="ts-pay-opt" id="ts-pay-card" onclick="selectPayment('card')">Card</div>
+          <div class="ts-pay-opt" id="ts-pay-cod" onclick="selectPayment('cod')">COD</div>
+        </div>
+
+        <div id="ts-pay-fields-upi">
+          <div class="ts-field-row">
+            <div class="ts-field">
+              <label for="ts-upi-id">UPI ID *</label>
+              <input type="text" id="ts-upi-id" placeholder="yourname@upi">
+            </div>
+          </div>
+        </div>
+
+        <div id="ts-pay-fields-card" style="display: none;">
+          <div class="ts-field-row">
+            <div class="ts-field">
+              <label for="ts-card-number">Card Number *</label>
+              <input type="text" id="ts-card-number" placeholder="1234 5678 9012 3456" maxlength="19">
+            </div>
+          </div>
+          <div class="ts-field-row">
+            <div class="ts-field">
+              <label for="ts-card-expiry">Expiry *</label>
+              <input type="text" id="ts-card-expiry" placeholder="MM/YY" maxlength="5">
+            </div>
+            <div class="ts-field">
+              <label for="ts-card-cvv">CVV *</label>
+              <input type="password" id="ts-card-cvv" placeholder="123" maxlength="4">
+            </div>
+          </div>
+          <div class="ts-field-row">
+            <div class="ts-field">
+              <label for="ts-card-name">Name on Card *</label>
+              <input type="text" id="ts-card-name" placeholder="John Doe">
+            </div>
+          </div>
+        </div>
+
+        <div id="ts-pay-fields-cod" style="display: none;">
+          <p style="font-size: 11px; color: var(--text-grey); line-height: 1.6;">
+            Pay in cash when your order is delivered. A small COD handling fee may apply.
+          </p>
+        </div>
+
+        <button class="ts-btn-gold-flat" style="margin-top: 16px;" onclick="placeOrder()">PLACE ORDER</button>
+      </div>
+
+      <!-- Success Screen -->
+      <div id="ts-checkout-success" style="display: none;">
+        <div class="ts-modal-success">
+          <div class="ts-modal-success-icon">✓</div>
+          <h2 class="ts-modal-title">ORDER PLACED!</h2>
+          <p class="ts-modal-sub">Thank you for shopping</p>
+          <p style="font-size: 12px; color: var(--text-grey); margin-bottom: 24px;">
+            Your order has been placed successfully and will be delivered within 3-5 business days.
+          </p>
+          <button class="ts-btn-gold-flat" onclick="resetCheckoutForm()">CONTINUE SHOPPING</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

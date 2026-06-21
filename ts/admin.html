@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TRIOSTORE — Admin Control Center</title>
+  <link rel="stylesheet" href="admin.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/2.47.0/tabler-icons.min.css">
+</head>
+<body>
+
+  <!-- ================= ADMIN LOGIN SCREEN ================= -->
+  <div id="admin-login-screen" class="admin-login-wrapper">
+    <div class="login-card">
+      <div class="login-header">
+        <div class="login-logo-icon">
+          <i class="ti ti-shield-lock"></i>
+        </div>
+        <h1 class="login-title">TRIOSTORE ADMIN</h1>
+        <p class="login-subtitle">ENTER CONTROL CENTER CREDENTIALS</p>
+      </div>
+      
+      <div class="login-error" id="login-error-msg" style="display: none;"></div>
+
+      <form id="login-form" onsubmit="handleLogin(event)">
+        <div class="login-field">
+          <label for="login-username">Username</label>
+          <div class="input-with-icon">
+            <i class="ti ti-user"></i>
+            <input type="text" id="login-username" placeholder="admin" required autocomplete="username">
+          </div>
+        </div>
+
+        <div class="login-field">
+          <label for="login-password">Password</label>
+          <div class="input-with-icon">
+            <i class="ti ti-lock"></i>
+            <input type="password" id="login-password" placeholder="admin123" required autocomplete="current-password">
+          </div>
+        </div>
+
+        <button type="submit" class="btn-login">
+          ACCESS DASHBOARD <i class="ti ti-arrow-right"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MAIN ADMIN CONTROL PANEL ================= -->
+  <div id="admin-panel" class="admin-panel-wrapper" style="display: none;">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="admin-sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">
+          <img src="assets/logo.png" alt="Logo">
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">TRIOSTORE</span>
+          <span class="brand-badge">CONTROL PANEL</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" onclick="switchTab('dashboard'); return false;" id="nav-dashboard">
+          <i class="ti ti-dashboard"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="#" class="nav-item" onclick="switchTab('products'); return false;" id="nav-products">
+          <i class="ti ti-shirt"></i>
+          <span>Manage Products</span>
+        </a>
+        <a href="#" class="nav-item" onclick="switchTab('orders'); return false;" id="nav-orders">
+          <i class="ti ti-shopping-cart"></i>
+          <span>Orders Tracker</span>
+        </a>
+        <a href="#" class="nav-item" onclick="switchTab('customers'); return false;" id="nav-customers">
+          <i class="ti ti-users"></i>
+          <span>Customers List</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button onclick="handleLogout()" class="btn-logout">
+          <i class="ti ti-logout"></i>
+          <span>Logout Admin</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="admin-main">
+      <header class="admin-header">
+        <div class="header-left">
+          <h2 id="current-view-title" class="view-title">Dashboard Overview</h2>
+          <p id="current-view-subtitle" class="view-subtitle">Live store status and statistics</p>
+        </div>
+        <div class="header-right">
+          <div class="admin-profile">
+            <div class="admin-avatar">A</div>
+            <div class="admin-info">
+              <span class="profile-name">Store Admin</span>
+              <span class="profile-role">Super Administrator</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- TAB CONTAINER -->
+      <div class="admin-tabs-content">
+        
+        <!-- ====== DASHBOARD TAB ====== -->
+        <section id="tab-dashboard" class="tab-section active">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon revenue"><i class="ti ti-currency-rupee"></i></div>
+              <div class="stat-data">
+                <span class="stat-label">Total Revenue</span>
+                <span class="stat-value" id="stat-revenue">₹0</span>
+              </div>
+            </div>
+            
+            <div class="stat-card">
+              <div class="stat-icon orders"><i class="ti ti-shopping-bag"></i></div>
+              <div class="stat-data">
+                <span class="stat-label">Total Orders</span>
+                <span class="stat-value" id="stat-orders">0</span>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon products"><i class="ti ti-shirt"></i></div>
+              <div class="stat-data">
+                <span class="stat-label">Total Products</span>
+                <span class="stat-value" id="stat-products">0</span>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon customers"><i class="ti ti-users"></i></div>
+              <div class="stat-data">
+                <span class="stat-label">Registered Customers</span>
+                <span class="stat-value" id="stat-customers">0</span>
+              </div>
+            </div>
+
+            <div class="stat-card" id="stat-low-stock-card" style="cursor: pointer;" onclick="switchTab('products')">
+              <div class="stat-icon alerts"><i class="ti ti-alert-triangle"></i></div>
+              <div class="stat-data">
+                <span class="stat-label">Low Stock Alerts</span>
+                <span class="stat-value" id="stat-low-stock">0</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="dashboard-secondary-grid">
+            <!-- Notifications Panel -->
+            <div class="admin-card">
+              <div class="card-header">
+                <h3 class="card-title">Recent System Notifications</h3>
+                <button class="btn-text-gold" onclick="markAllNotificationsRead()">Mark All Read</button>
+              </div>
+              <div class="notifications-list" id="dashboard-notifications-list">
+                <div class="notification-empty">No unread notifications.</div>
+              </div>
+            </div>
+
+            <!-- Stats Overview panel -->
+            <div class="admin-card">
+              <div class="card-header">
+                <h3 class="card-title">Pending Orders Status</h3>
+              </div>
+              <div class="pending-overview-box">
+                <div class="stat-large">
+                  <span class="large-num" id="stat-pending-orders">0</span>
+                  <span class="large-lbl">Orders Awaiting Processing</span>
+                </div>
+                <button class="btn-gold-flat" onclick="switchTab('orders')" style="width: 100%; margin-top: 20px;">
+                  GO TO ORDERS TRACKER <i class="ti ti-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ====== PRODUCTS TAB ====== -->
+        <section id="tab-products" class="tab-section">
+          <div class="tab-actions-bar">
+            <div class="filter-group">
+              <button class="filter-tab active" onclick="filterCatalog('all')" id="catalog-filter-all">All Products</button>
+              <button class="filter-tab" onclick="filterCatalog('low')" id="catalog-filter-low">Low Stock (≤5)</button>
+            </div>
+            <button class="btn-gold-flat" onclick="openAddProductModal()">
+              <i class="ti ti-plus"></i> ADD NEW PRODUCT
+            </button>
+          </div>
+
+          <div class="admin-card overflow-x">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Category</th>
+                  <th>Price</th>
+                  <th>Stock</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-products-table-body">
+                <!-- Loaded dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ====== ORDERS TAB ====== -->
+        <section id="tab-orders" class="tab-section">
+          <div class="admin-card overflow-x">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Customer Info</th>
+                  <th>Purchased Items</th>
+                  <th>Shipping Address</th>
+                  <th>Total Amount</th>
+                  <th>Order Status</th>
+                  <th>Date & Time</th>
+                </tr>
+              </thead>
+              <tbody id="admin-orders-table-body">
+                <!-- Loaded dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ====== CUSTOMERS TAB ====== -->
+        <section id="tab-customers" class="tab-section">
+          <div class="admin-card overflow-x">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Customer ID</th>
+                  <th>Full Name</th>
+                  <th>Email Address</th>
+                  <th>Phone Number</th>
+                  <th>Registration Date</th>
+                </tr>
+              </thead>
+              <tbody id="admin-customers-table-body">
+                <!-- Loaded dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- ================= ADD PRODUCT MODAL ================= -->
+  <div class="admin-modal-overlay" id="add-product-modal">
+    <div class="admin-modal">
+      <button class="modal-close-btn" onclick="closeAddProductModal()">✕</button>
+      <h3 class="modal-title">Add New Product</h3>
+      <p class="modal-subtitle">CREATE NEW PRODUCT ENTRY IN CATALOG</p>
+      
+      <div id="modal-error-msg" class="modal-error" style="display: none;"></div>
+
+      <form id="add-product-form" onsubmit="submitProductForm(event)">
+        <div class="form-row">
+          <div class="form-field">
+            <label for="prod-name">Product Name *</label>
+            <input type="text" id="prod-name" placeholder="Midnight Linen Shirt" required>
+          </div>
+          <div class="form-field">
+            <label for="prod-category">Category *</label>
+            <select id="prod-category" required>
+              <option value="">Select Category</option>
+              <option value="1">Premium Shirts</option>
+              <option value="2">Baggy Jeans</option>
+              <option value="3">Oversized T-Shirts</option>
+              <option value="4">Formal Wear</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="prod-price">Price (₹) *</label>
+            <input type="number" id="prod-price" placeholder="1299" min="1" step="any" required>
+          </div>
+          <div class="form-field">
+            <label for="prod-stock">Stock Quantity *</label>
+            <input type="number" id="prod-stock" placeholder="25" min="0" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="prod-desc">Product Description</label>
+            <textarea id="prod-desc" rows="3" placeholder="Breathable organic linen fabric, perfect for summers..."></textarea>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="prod-image">Product Image File</label>
+            <input type="file" id="prod-image" accept="image/*">
+            <span class="file-help">Leave empty to use a placeholder image</span>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" onclick="closeAddProductModal()">Cancel</button>
+          <button type="submit" class="btn-gold-flat">CREATE PRODUCT</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= EDIT PRODUCT MODAL ================= -->
+  <div class="admin-modal-overlay" id="edit-product-modal">
+    <div class="admin-modal">
+      <button class="modal-close-btn" onclick="closeEditProductModal()">✕</button>
+      <h3 class="modal-title">Edit Product</h3>
+      <p class="modal-subtitle">UPDATE PRODUCT DETAILS</p>
+      
+      <div id="edit-modal-error-msg" class="modal-error" style="display: none;"></div>
+
+      <form id="edit-product-form" onsubmit="submitEditProductForm(event)">
+        <input type="hidden" id="edit-prod-id">
+        <div class="form-row">
+          <div class="form-field">
+            <label for="edit-prod-name">Product Name</label>
+            <input type="text" id="edit-prod-name" readonly style="background: rgba(255,255,255,0.02); color: var(--text-grey);">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="edit-prod-price">Price (₹) *</label>
+            <input type="number" id="edit-prod-price" min="1" step="any" required>
+          </div>
+          <div class="form-field">
+            <label for="edit-prod-stock">Stock Quantity *</label>
+            <input type="number" id="edit-prod-stock" min="0" required>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" onclick="closeEditProductModal()">Cancel</button>
+          <button type="submit" class="btn-gold-flat">SAVE CHANGES</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
